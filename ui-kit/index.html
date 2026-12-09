@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca de componentes UI del Sistema de Control de Rescate y Adopción Animal">
+    <title>UI Kit - Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado principal -->
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="subtitulo">Design System | Versión 1.0</p>
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Biblioteca de componentes de interfaz de usuario</p>
+        </div>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav class="navegacion" aria-label="Menú de componentes">
+        <div class="contenedor menu">
+            <a href="#colores">Colores</a>
+            <a href="#tipografia">Tipografía</a>
+            <a href="#botones">Botones</a>
+            <a href="#formularios">Formularios</a>
+            <a href="#tarjetas">Tarjetas</a>
+            <a href="#alertas">Alertas</a>
+        </div>
+    </nav>
+
+    <main class="contenedor">
+
+        <section class="seccion">
+            <h2>Biblioteca de componentes UI</h2>
+            <p>
+                Colección de elementos visuales reutilizables para
+                mantener una apariencia uniforme, accesible y adaptable
+                en el sistema de rescate animal.
+            </p>
+        </section>
+
+        <!-- Paleta de colores -->
+        <section id="colores" class="seccion">
+            <h2>1. Paleta de colores</h2>
+            <p>Colores que identifican las acciones y estados del sistema.</p>
+
+            <div class="rejilla-colores">
+                <article class="muestra-color">
+                    <div class="color color-primario"></div>
+                    <h3>Primario</h3>
+                    <p>#166534</p>
+                </article>
+
+                <article class="muestra-color">
+                    <div class="color color-secundario"></div>
+                    <h3>Secundario</h3>
+                    <p>#475569</p>
+                </article>
+
+                <article class="muestra-color">
+                    <div class="color color-exito"></div>
+                    <h3>Éxito</h3>
+                    <p>#15803D</p>
+                </article>
+
+                <article class="muestra-color">
+                    <div class="color color-error"></div>
+                    <h3>Error</h3>
+                    <p>#B91C1C</p>
+                </article>
+
+                <article class="muestra-color">
+                    <div class="color color-advertencia"></div>
+                    <h3>Advertencia</h3>
+                    <p>#B45309</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Tipografía -->
+        <section id="tipografia" class="seccion">
+            <h2>2. Tipografía</h2>
+            <p>Familia tipográfica: Arial, Helvetica, sans-serif.</p>
+
+            <div class="ejemplo-tipografia">
+                <p class="texto-titulo">Título principal</p>
+                <p class="texto-subtitulo">Título secundario</p>
+                <p>Texto normal para presentar información.</p>
+                <small>Texto complementario del sistema.</small>
+            </div>
+        </section>
+
+        <!-- Componentes de botones -->
+        <section id="botones" class="seccion">
+            <h2>3. Botones</h2>
+            <p>
+                Componentes para representar acciones principales,
+                secundarias y de peligro.
+            </p>
+
+            <div class="grupo-botones">
+                <button type="button" class="btn btn-primario">
+                    Registrar rescate
+                </button>
+
+                <button type="button" class="btn btn-secundario">
+                    Consultar casos
+                </button>
+
+                <button type="button" class="btn btn-peligro">
+                    Eliminar caso
+                </button>
+            </div>
+
+            <p class="texto-ayuda">
+                Coloque el cursor sobre los botones o utilice
+                la tecla Tab para comprobar sus estados visuales.
+                Los botones son ejemplos de la interfaz.
+            </p>
+        </section>
+
+        <!-- Componentes de formulario -->
+        <section id="formularios" class="seccion">
+            <h2>4. Formularios</h2>
+            <p>Controles reutilizables para capturar información.</p>
+
+            <form class="formulario">
+                <div class="grupo-campo">
+                    <label for="nombre">Nombre del animal</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        class="campo"
+                        placeholder="Ejemplo: Max"
+                        required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="categoria">Categoría del animal</label>
+                    <select id="categoria" name="categoria" class="campo" required>
+                        <option value="">Seleccione una categoría</option>
+                        <option value="perro">Perros</option>
+                        <option value="gato">Gatos</option>
+                        <option value="fauna">Fauna Silvestre</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="ubicacion">Ubicación del rescate</label>
+                    <input
+                        type="text"
+                        id="ubicacion"
+                        name="ubicacion"
+                        class="campo"
+                        placeholder="Ingrese la ubicación">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="descripcion">Descripción del animal</label>
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        class="campo"
+                        rows="4"
+                        placeholder="Describa el estado del animal"></textarea>
+                </div>
+
+                <button type="reset" class="btn btn-secundario">
+                    Limpiar formulario
+                </button>
+            </form>
+        </section>
+
+        <!-- Componentes de tarjetas -->
+        <section id="tarjetas" class="seccion">
+            <h2>5. Tarjetas de animales</h2>
+            <p>Componentes reutilizables para presentar casos de rescate.</p>
+
+            <div class="rejilla-tarjetas">
+
+                <article class="tarjeta">
+                    <div class="tarjeta-encabezado">
+                        <h3>Max</h3>
+                        <span class="badge badge-alta">Urgencia alta</span>
+                    </div>
+                    <p><strong>Código:</strong> R001</p>
+                    <p><strong>Categoría:</strong> Perro</p>
+                    <p><strong>Ubicación:</strong> Portoviejo</p>
+                    <p><strong>Estado:</strong> En atención médica</p>
+                    <a href="../rescates.html" class="btn btn-primario">
+                        Consultar rescates
+                    </a>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-encabezado">
+                        <h3>Luna</h3>
+                        <span class="badge badge-media">Urgencia media</span>
+                    </div>
+                    <p><strong>Código:</strong> R002</p>
+                    <p><strong>Categoría:</strong> Gato</p>
+                    <p><strong>Ubicación:</strong> Manta</p>
+                    <p><strong>Estado:</strong> En seguimiento</p>
+                    <a href="../rescates.html" class="btn btn-primario">
+                        Consultar rescates
+                    </a>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-encabezado">
+                        <h3>Ave silvestre</h3>
+                        <span class="badge badge-baja">Urgencia baja</span>
+                    </div>
+                    <p><strong>Código:</strong> R003</p>
+                    <p><strong>Categoría:</strong> Fauna Silvestre</p>
+                    <p><strong>Ubicación:</strong> Montecristi</p>
+                    <p><strong>Estado:</strong> Pendiente de atención</p>
+                    <a href="../rescates.html" class="btn btn-primario">
+                        Consultar rescates
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Componentes de alertas -->
+        <section id="alertas" class="seccion">
+            <h2>6. Alertas y etiquetas de urgencia</h2>
+            <p>Indicadores visuales para identificar la prioridad de cada caso.</p>
+
+            <div class="grupo-badges">
+                <span class="badge badge-alta">Urgencia alta</span>
+                <span class="badge badge-media">Urgencia media</span>
+                <span class="badge badge-baja">Urgencia baja</span>
+            </div>
+
+            <div class="alerta alerta-exito">
+                <strong>Éxito:</strong> Ejemplo de registro satisfactorio.
+            </div>
+
+            <div class="alerta alerta-advertencia">
+                <strong>Advertencia:</strong> Caso pendiente de revisión.
+            </div>
+
+            <div class="alerta alerta-error">
+                <strong>Error:</strong> Ejemplo de información incompleta.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>Sistema de Control de Rescate y Adopción Animal</p>
+            <p>Universidad Técnica de Manabí - 2026</p>
+            <p>Desarrollo de Sistemas Informáticos | Actividad #5</p>
+
+            <a href="../index.html">Volver al sistema principal</a>
+            <p>
+                <a href="https://github.com/hsalazar07/Sistema-Rescate-Adopcion-Animal">
+                    Repositorio del proyecto en GitHub
+                </a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
