@@ -1,0 +1,354 @@
+/* ==================================================
+   SISTEMA DE CONTROL DE RESCATE Y ADOPCIÓN ANIMAL
+   Actividad 6 - Diseño adaptable y Layout
+   Complemento de la biblioteca UI de la Actividad 5
+   ================================================== */
+
+
+/* 1. Configuración general del layout */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main.contenedor {
+    flex: 1;
+    min-width: 0;
+}
+
+.seccion {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+
+/* 2. Navegación mediante Flexbox */
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.menu > a {
+    text-align: center;
+}
+
+/* Identificación de la página activa */
+
+.menu > a[aria-current="page"] {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+
+/* 3. Dashboard mediante CSS Grid */
+
+.rejilla-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espaciado);
+}
+
+.tarjeta .dato-resumen {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-primario);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.tarjeta > .badge {
+    align-self: flex-start;
+}
+
+
+/* 4. Distribución de los servicios */
+
+.rejilla-servicios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaciado);
+}
+
+
+/* 5. Layout del formulario de rescates */
+
+.layout-reporte {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.layout-reporte .formulario {
+    width: 100%;
+    max-width: none;
+}
+
+.campo {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+/* 6. Opciones de urgencia mediante Flexbox */
+
+.grupo-urgencia {
+    min-width: 0;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 16px;
+    margin: 0 0 20px;
+}
+
+.grupo-urgencia legend {
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.opciones-urgencia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.opcion-urgencia {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.opcion-urgencia input {
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+.opcion-urgencia label {
+    cursor: pointer;
+}
+
+.opcion-urgencia input:focus {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 3px;
+}
+
+
+/* 7. Tabla de rescates adaptable */
+
+.tarjeta-tabla {
+    width: 100%;
+    min-width: 0;
+}
+
+.contenedor-tabla {
+    width: 100%;
+    min-width: 0;
+    margin: 16px 0;
+}
+
+.tabla-rescates {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background-color: var(--color-blanco);
+}
+
+.tabla-rescates caption {
+    font-weight: bold;
+    color: var(--color-primario);
+    padding: 12px;
+    text-align: left;
+}
+
+.tabla-rescates thead {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.tabla-rescates th,
+.tabla-rescates td {
+    padding: 14px 10px;
+    border: 1px solid #CBD5E1;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.tabla-rescates tbody th {
+    color: var(--color-primario);
+}
+
+.tabla-rescates tbody tr:nth-child(even) {
+    background-color: var(--color-fondo);
+}
+
+.tabla-rescates tbody tr:hover {
+    background-color: #DCFCE7;
+}
+
+
+/* 8. Diseño adaptable para tablets */
+
+@media (max-width: 1024px) {
+
+    .rejilla-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .layout-reporte {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .tabla-rescates th,
+    .tabla-rescates td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+
+}
+
+
+/* 9. Diseño adaptable para celulares */
+
+@media (max-width: 767px) {
+
+    /* Navegación vertical */
+
+    .menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .menu > a {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Tarjetas en una sola columna */
+
+    .rejilla-tarjetas,
+    .rejilla-servicios,
+    .layout-reporte {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tarjeta .dato-resumen {
+        font-size: 2rem;
+    }
+
+    /* Formularios al 100% del ancho disponible */
+
+    .formulario,
+    .campo,
+    .grupo-urgencia {
+        width: 100%;
+    }
+
+    .opciones-urgencia {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .grupo-botones {
+        flex-direction: column;
+    }
+
+    .grupo-botones .btn {
+        width: 100%;
+    }
+
+    /* Adaptación vertical de la tabla */
+
+    .tarjeta-tabla {
+        padding: 12px;
+    }
+
+    .tabla-rescates,
+    .tabla-rescates caption,
+    .tabla-rescates tbody {
+        display: block;
+        width: 100%;
+    }
+
+    /* Ocultar visualmente los encabezados,
+       conservándolos en la estructura HTML */
+
+    .tabla-rescates thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Cada registro se presenta como una tarjeta */
+
+    .tabla-rescates tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 16px;
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio-borde);
+        box-shadow: var(--sombra);
+    }
+
+    .tabla-rescates tbody th,
+    .tabla-rescates tbody td {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px;
+        border: 0;
+        border-bottom: 1px solid #E2E8F0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* Mostrar el nombre de cada columna */
+
+    .tabla-rescates tbody th::before,
+    .tabla-rescates tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: var(--color-texto);
+        text-align: left;
+    }
+
+    .tabla-rescates tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .tabla-rescates td .badge {
+        justify-self: end;
+        max-width: 100%;
+    }
+
+}
+
+
+/* 10. Accesibilidad: movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none;
+    }
+
+}

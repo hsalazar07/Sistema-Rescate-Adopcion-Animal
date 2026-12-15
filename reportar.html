@@ -5,22 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Formulario para reportar animales rescatados">
     <title>Reportar rescate - Sistema de Rescate Animal</title>
+
+    <!-- Biblioteca de componentes UI - Actividad 5 -->
+    <link rel="stylesheet" href="ui-kit/style.css">
+
+    <!-- Diseño adaptable - Actividad 6 -->
+    <link rel="stylesheet" href="layout.css">
 </head>
 <body>
 
-    <header>
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Registro de nuevos casos de rescate.</p>
+    <!-- Encabezado principal -->
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="subtitulo">Sistema de gestión de rescates</p>
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Registro de nuevos casos de rescate.</p>
+        </div>
     </header>
 
-    <nav aria-label="Menú principal">
-        <a href="index.html">Inicio</a> |
-        <a href="reportar.html">Reportar rescate</a> |
-        <a href="rescates.html">Consultar rescates</a>
+    <!-- Menú de navegación adaptable -->
+    <nav class="navegacion" aria-label="Menú principal">
+        <div class="contenedor menu">
+            <a href="index.html">Inicio</a>
+            <a href="reportar.html" aria-current="page">Reportar rescate</a>
+            <a href="rescates.html">Consultar rescates</a>
+        </div>
     </nav>
 
-    <main>
-        <section>
+    <!-- Contenido principal -->
+    <main class="contenedor layout-reporte">
+
+        <!-- Formulario de reporte -->
+        <section class="seccion">
             <h2>Formulario de reporte de rescate</h2>
 
             <article>
@@ -30,132 +46,180 @@
                     un animal que necesita atención.
                 </p>
 
-                <form action="rescates.html" method="get">
+                <form class="formulario"
+                      action="rescates.html"
+                      method="get">
 
-                    <p>
+                    <!-- Nombre del animal -->
+                    <div class="grupo-campo">
                         <label for="nombre">
                             Título del caso o nombre provisional:
                         </label>
+
                         <input
                             type="text"
                             id="nombre"
                             name="nombre"
+                            class="campo"
+                            placeholder="Ejemplo: Max"
                             required
                             minlength="3"
                             maxlength="80">
-                    </p>
+                    </div>
 
-                    <p>
-                        <label for="especie">Categoría del animal:</label>
-                        <select id="especie" name="especie" required>
+                    <!-- Categoría del animal -->
+                    <div class="grupo-campo">
+                        <label for="especie">
+                            Categoría del animal:
+                        </label>
+
+                        <select id="especie"
+                                name="especie"
+                                class="campo"
+                                required>
                             <option value="">Seleccione una categoría</option>
                             <option value="perro">Perros</option>
                             <option value="gato">Gatos</option>
                             <option value="fauna_silvestre">Fauna Silvestre</option>
                         </select>
-                    </p>
+                    </div>
 
-                    <fieldset>
+                    <!-- Nivel de urgencia -->
+                    <fieldset class="grupo-urgencia">
                         <legend>Nivel de urgencia médica:</legend>
 
-                        <input
-                            type="radio"
-                            id="alta"
-                            name="urgencia"
-                            value="alta"
-                            required>
-                        <label for="alta">Alta</label>
+                        <div class="opciones-urgencia">
 
-                        <input
-                            type="radio"
-                            id="media"
-                            name="urgencia"
-                            value="media">
-                        <label for="media">Media</label>
+                            <div class="opcion-urgencia">
+                                <input
+                                    type="radio"
+                                    id="alta"
+                                    name="urgencia"
+                                    value="alta"
+                                    required>
+                                <label for="alta" class="badge badge-alta">
+                                    Alta
+                                </label>
+                            </div>
 
-                        <input
-                            type="radio"
-                            id="baja"
-                            name="urgencia"
-                            value="baja">
-                        <label for="baja">Baja</label>
+                            <div class="opcion-urgencia">
+                                <input
+                                    type="radio"
+                                    id="media"
+                                    name="urgencia"
+                                    value="media">
+                                <label for="media" class="badge badge-media">
+                                    Media
+                                </label>
+                            </div>
+
+                            <div class="opcion-urgencia">
+                                <input
+                                    type="radio"
+                                    id="baja"
+                                    name="urgencia"
+                                    value="baja">
+                                <label for="baja" class="badge badge-baja">
+                                    Baja
+                                </label>
+                            </div>
+
+                        </div>
                     </fieldset>
 
-                    <p>
+                    <!-- Ubicación del rescate -->
+                    <div class="grupo-campo">
                         <label for="ubicacion">
                             Lugar donde se encontró el animal:
                         </label>
+
                         <input
                             type="text"
                             id="ubicacion"
                             name="ubicacion"
+                            class="campo"
+                            placeholder="Ingrese la ubicación"
                             required>
-                    </p>
+                    </div>
 
-                    <p>
-                        <label for="fecha">
-                            Fecha del rescate:
-                        </label>
+                    <!-- Fecha del rescate -->
+                    <div class="grupo-campo">
+                        <label for="fecha">Fecha del rescate:</label>
+
                         <input
                             type="date"
                             id="fecha"
                             name="fecha"
+                            class="campo"
                             required>
-                    </p>
+                    </div>
 
-                    <p>
+                    <!-- Descripción del animal -->
+                    <div class="grupo-campo">
                         <label for="descripcion">
                             Descripción del estado del animal:
                         </label>
-                    </p>
 
-                    <p>
                         <textarea
                             id="descripcion"
                             name="descripcion"
+                            class="campo"
                             rows="6"
-                            cols="45"
                             required
                             minlength="10"
                             placeholder="Describa el estado en que encontró al animal"></textarea>
-                    </p>
+                    </div>
 
-                    <p>
-                        <button type="submit">Enviar reporte</button>
-                        <button type="reset">Limpiar formulario</button>
-                    </p>
+                    <!-- Botones reutilizables -->
+                    <div class="grupo-botones">
+                        <button type="submit" class="btn btn-primario">
+                            Enviar reporte
+                        </button>
+
+                        <button type="reset" class="btn btn-secundario">
+                            Limpiar formulario
+                        </button>
+                    </div>
 
                 </form>
             </article>
         </section>
 
-        <section>
+        <!-- Información complementaria -->
+        <section class="seccion">
             <h2>Información importante</h2>
 
-            <article>
+            <article class="tarjeta">
                 <h3>Recomendaciones para reportar</h3>
+
                 <p>
                     Proporcione información clara sobre el animal
                     y su ubicación para facilitar su atención.
                 </p>
-                <p>
+
+                <div class="alerta alerta-advertencia">
+                    <strong>Importante:</strong>
                     Este formulario es parte de un prototipo HTML5.
                     Los datos se validan en el navegador, pero
                     todavía no se almacenan en una base de datos.
-                </p>
+                </div>
             </article>
         </section>
+
     </main>
 
-    <footer>
-        <p>Proyecto académico - Desarrollo de Sistemas Informáticos</p>
-        <p>Universidad Técnica de Manabí - 2026</p>
-        <p>
-            Repositorio del proyecto:
-            <a href="https://github.com/hsalazar07/Sistema-Rescate-Adopcion-Animal">
-                Ver repositorio en GitHub
-            </a>
-        </p>
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>Proyecto académico - Desarrollo de Sistemas Informáticos</p>
+            <p>Universidad Técnica de Manabí - 2026</p>
+            <p>
+                Repositorio del proyecto:
+                <a href="https://github.com/hsalazar07/Sistema-Rescate-Adopcion-Animal">
+                    Ver repositorio en GitHub
+                </a>
+            </p>
+        </div>
     </footer>
 
 </body>
