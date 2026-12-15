@@ -117,6 +117,87 @@ La página es una demostración visual: los casos son ejemplos, los botones de m
 - `develop`: rama de integración.
 - `feature/ui-kit`: rama de desarrollo de la Actividad 5.
 
+## Actividad 6 - Implementación de Diseño Adaptable y Layout
+
+Se integró la biblioteca de componentes UI desarrollada en la Actividad 5 en las tres páginas estructurales del Sistema de Control de Rescate y Adopción Animal. Se aplicaron técnicas de diseño adaptable utilizando HTML5 y CSS3 puro, sin frameworks externos.
+
+### Archivos desarrollados y modificados
+
+- [index.html](index.html): Dashboard con tarjetas de resumen y servicios.
+- [reportar.html](reportar.html): formulario adaptable de reporte de rescates.
+- [rescates.html](rescates.html): tabla adaptable y resumen de los casos.
+- [layout.css](layout.css): hoja de estilos complementaria para el diseño adaptable.
+- [ui-kit/style.css](ui-kit/style.css): biblioteca de componentes reutilizada de la Actividad 5.
+
+### Tecnologías utilizadas
+
+- HTML5 semántico.
+- CSS3 y variables CSS.
+- Flexbox.
+- CSS Grid.
+- Media Queries.
+- Chrome DevTools.
+- Validadores HTML y CSS del W3C.
+- Git y GitHub.
+
+### Integración del UI Kit
+
+Se reutilizaron los colores corporativos, botones, tarjetas, campos de formulario, badges de urgencia y alertas definidos en la Actividad 5.
+
+Las tres páginas incorporan la metaetiqueta viewport y vinculan las hojas de estilos ui-kit/style.css y layout.css.
+
+### Diseño adaptable
+
+Se implementaron puntos de ruptura para adaptar la distribución del contenido a diferentes tamaños de pantalla.
+
+| Dispositivo | Ancho de pantalla | Distribución de tarjetas |
+| --- | --- | --- |
+| Escritorio | Desde 1025 px | Tres columnas |
+| Tablet | De 768 a 1024 px | Dos columnas |
+| Celular | Hasta 767 px | Una columna |
+
+En dispositivos móviles, el menú se organiza verticalmente, los formularios se ajustan al ancho disponible y los registros de la tabla se presentan como bloques verticales para evitar el desplazamiento horizontal.
+
+### Pruebas realizadas
+
+Se utilizó Chrome DevTools para comprobar el diseño en las siguientes resoluciones:
+
+- Escritorio: 1366 x 768 px.
+- Tablet: 820 x 1180 px.
+- Celular: 390 x 844 px.
+
+Se verificó la ausencia de desbordamiento horizontal en las tres páginas a una resolución móvil de 390 px.
+
+También se comprobó la validación de campos obligatorios, el ingreso de datos, la limpieza del formulario y el envío mediante el método GET.
+
+### Validaciones W3C
+
+| Archivo | Errores | Advertencias |
+| --- | --- | --- |
+| index.html | 0 | 0 |
+| reportar.html | 0 | 0 |
+| rescates.html | 0 | 0 |
+| layout.css | 0 | 8 |
+
+Durante la validación de rescates.html se detectaron atributos role redundantes o no permitidos en la tabla. Se corrigieron y se comprobó nuevamente su presentación adaptable.
+
+Las advertencias de layout.css corresponden a la limitación del validador para comprobar estáticamente los valores dinámicos de las variables CSS.
+
+### Cómo visualizar el sistema
+
+1. Clonar o descargar el repositorio.
+2. Abrir index.html de la carpeta principal en un navegador web.
+3. Navegar entre Inicio, Reportar rescate y Consultar rescates.
+4. Utilizar F12 para comprobar el diseño en diferentes resoluciones.
+
+El sistema continúa siendo un prototipo académico. El formulario valida los datos y permite la navegación hacia la página de rescates, pero todavía no almacena registros en una base de datos.
+
+### Control de versiones de la Actividad 6
+
+- Rama de trabajo: feature/responsive-layout.
+- Rama de integración: develop.
+- Gestión de cambios mediante Git y GitHub.
+
 ## Autor
 
 Hugo Aldayr Salazar Acebo  

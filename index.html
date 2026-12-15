@@ -5,22 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sistema de Control de Rescate y Adopción Animal">
     <title>Inicio - Sistema de Rescate y Adopción Animal</title>
+
+    <!-- Biblioteca de componentes UI - Actividad 5 -->
+    <link rel="stylesheet" href="ui-kit/style.css">
+
+    <!-- Diseño adaptable - Actividad 6 -->
+    <link rel="stylesheet" href="layout.css">
 </head>
 <body>
 
-    <header>
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Plataforma para organizar rescates y promover el bienestar animal.</p>
+    <!-- Encabezado principal -->
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="subtitulo">Sistema de gestión de rescates</p>
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Plataforma para organizar rescates y promover el bienestar animal.</p>
+        </div>
     </header>
 
-    <nav aria-label="Menú principal">
-        <a href="index.html">Inicio</a> |
-        <a href="reportar.html">Reportar rescate</a> |
-        <a href="rescates.html">Consultar rescates</a>
+    <!-- Menú de navegación adaptable -->
+    <nav class="navegacion" aria-label="Menú principal">
+        <div class="contenedor menu">
+            <a href="index.html" aria-current="page">Inicio</a>
+            <a href="reportar.html">Reportar rescate</a>
+            <a href="rescates.html">Consultar rescates</a>
+        </div>
     </nav>
 
-    <main>
-        <section>
+    <!-- Contenido principal -->
+    <main class="contenedor">
+
+        <!-- Bienvenida -->
+        <section class="seccion">
             <h2>Bienvenido al sistema</h2>
 
             <article>
@@ -34,58 +50,81 @@
             </article>
         </section>
 
-        <section>
+        <!-- Dashboard organizado mediante CSS Grid -->
+        <section class="seccion">
             <h2>Resumen del refugio</h2>
             <p>Información de ejemplo para demostrar el prototipo HTML5.</p>
 
-            <article>
-                <h3>Casos registrados</h3>
-                <p>3 casos de rescate de ejemplo.</p>
-            </article>
+            <div class="rejilla-tarjetas">
 
-            <article>
-                <h3>Casos en atención o seguimiento</h3>
-                <p>2 animales reciben atención o seguimiento.</p>
-            </article>
+                <article class="tarjeta">
+                    <h3>Casos registrados</h3>
+                    <p class="dato-resumen">3</p>
+                    <p>3 casos de rescate de ejemplo.</p>
+                </article>
 
-            <article>
-                <h3>Casos pendientes</h3>
-                <p>1 caso se encuentra pendiente de atención.</p>
-            </article>
+                <article class="tarjeta">
+                    <h3>Casos en atención o seguimiento</h3>
+                    <p class="dato-resumen">2</p>
+                    <span class="badge badge-media">En seguimiento</span>
+                    <p>2 animales reciben atención o seguimiento.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Casos pendientes</h3>
+                    <p class="dato-resumen">1</p>
+                    <span class="badge badge-alta">Pendiente</span>
+                    <p>1 caso se encuentra pendiente de atención.</p>
+                </article>
+
+            </div>
         </section>
 
-        <section>
+        <!-- Servicios del sistema -->
+        <section class="seccion">
             <h2>Servicios del sistema</h2>
 
-            <article>
-                <h3>Registro de rescates</h3>
-                <p>
-                    Permite acceder al formulario para reportar
-                    animales que necesitan ayuda.
-                </p>
-                <a href="reportar.html">Ir al formulario de rescate</a>
-            </article>
+            <div class="rejilla-servicios">
 
-            <article>
-                <h3>Consulta de rescates</h3>
-                <p>
-                    Presenta una lista organizada de los casos
-                    de rescate registrados como ejemplo.
-                </p>
-                <a href="rescates.html">Ver listado de rescates</a>
-            </article>
+                <article class="tarjeta">
+                    <h3>Registro de rescates</h3>
+                    <p>
+                        Permite acceder al formulario para reportar
+                        animales que necesitan ayuda.
+                    </p>
+                    <a href="reportar.html" class="btn btn-primario">
+                        Ir al formulario de rescate
+                    </a>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Consulta de rescates</h3>
+                    <p>
+                        Presenta una lista organizada de los casos
+                        de rescate registrados como ejemplo.
+                    </p>
+                    <a href="rescates.html" class="btn btn-secundario">
+                        Ver listado de rescates
+                    </a>
+                </article>
+
+            </div>
         </section>
+
     </main>
 
-    <footer>
-        <p>Proyecto académico - Desarrollo de Sistemas Informáticos</p>
-        <p>Universidad Técnica de Manabí - 2026</p>
-        <p>
-            Repositorio del proyecto:
-            <a href="https://github.com/hsalazar07/Sistema-Rescate-Adopcion-Animal">
-                Ver repositorio en GitHub
-            </a>
-        </p>
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>Proyecto académico - Desarrollo de Sistemas Informáticos</p>
+            <p>Universidad Técnica de Manabí - 2026</p>
+            <p>
+                Repositorio del proyecto:
+                <a href="https://github.com/hsalazar07/Sistema-Rescate-Adopcion-Animal">
+                    Ver repositorio en GitHub
+                </a>
+            </p>
+        </div>
     </footer>
 
 </body>

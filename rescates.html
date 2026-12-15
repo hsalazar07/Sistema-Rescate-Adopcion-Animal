@@ -5,25 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Listado de casos de rescate animal">
     <title>Listado de rescates - Sistema de Rescate Animal</title>
+
+    <!-- Biblioteca de componentes UI - Actividad 5 -->
+    <link rel="stylesheet" href="ui-kit/style.css">
+
+    <!-- Diseño adaptable - Actividad 6 -->
+    <link rel="stylesheet" href="layout.css">
 </head>
 <body>
 
-    <header>
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Consulta y seguimiento de los casos de rescate.</p>
+    <!-- Encabezado principal -->
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="subtitulo">Sistema de gestión de rescates</p>
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Consulta y seguimiento de los casos de rescate.</p>
+        </div>
     </header>
 
-    <nav aria-label="Menú principal">
-        <a href="index.html">Inicio</a> |
-        <a href="reportar.html">Reportar rescate</a> |
-        <a href="rescates.html">Consultar rescates</a>
+    <!-- Menú de navegación adaptable -->
+    <nav class="navegacion" aria-label="Menú principal">
+        <div class="contenedor menu">
+            <a href="index.html">Inicio</a>
+            <a href="reportar.html">Reportar rescate</a>
+            <a href="rescates.html" aria-current="page">Consultar rescates</a>
+        </div>
     </nav>
 
-    <main>
-        <section>
+    <!-- Contenido principal -->
+    <main class="contenedor">
+
+        <!-- Listado de rescates -->
+        <section class="seccion">
             <h2>Listado de casos de rescate</h2>
 
-            <article>
+            <article class="tarjeta tarjeta-tabla">
                 <h3>Registro general de animales</h3>
 
                 <p>
@@ -32,88 +48,129 @@
                     la estructura del sistema.
                 </p>
 
-                <table>
-                    <caption>
-                        Tabla de casos de rescate registrados
-                    </caption>
+                <!-- Tabla adaptable a diferentes dispositivos -->
+                <div class="contenedor-tabla">
 
-                    <thead>
-                        <tr>
-                            <th scope="col">Código</th>
-                            <th scope="col">Animal</th>
-                            <th scope="col">Categoría</th>
-                            <th scope="col">Ubicación</th>
-                            <th scope="col">Urgencia</th>
-                            <th scope="col">Estado</th>
-                        </tr>
-                    </thead>
+                    <table class="tabla-rescates">
+                        <caption>
+                            Tabla de casos de rescate registrados
+                        </caption>
 
-                    <tbody>
-                        <tr>
-                            <th scope="row">R001</th>
-                            <td>Max</td>
-                            <td>Perro</td>
-                            <td>Portoviejo</td>
-                            <td>Alta</td>
-                            <td>En atención médica</td>
-                        </tr>
+                        <thead>
+                            <tr>
+                                <th scope="col">Código</th>
+                                <th scope="col">Animal</th>
+                                <th scope="col">Categoría</th>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Urgencia</th>
+                                <th scope="col">Estado</th>
+                            </tr>
+                        </thead>
 
-                        <tr>
-                            <th scope="row">R002</th>
-                            <td>Luna</td>
-                            <td>Gato</td>
-                            <td>Manta</td>
-                            <td>Media</td>
-                            <td>En seguimiento</td>
-                        </tr>
+                        <tbody>
 
-                        <tr>
-                            <th scope="row">R003</th>
-                            <td>Ave silvestre</td>
-                            <td>Fauna Silvestre</td>
-                            <td>Montecristi</td>
-                            <td>Baja</td>
-                            <td>Pendiente de atención</td>
-                        </tr>
-                    </tbody>
-                </table>
+                            <!-- Caso de rescate 1 -->
+                            <tr>
+                                <th scope="row" data-label="Código">R001</th>
 
-                <p>
-                    Nota: Los registros presentados son ejemplos
+                                <td data-label="Animal">Max</td>
+
+                                <td data-label="Categoría">Perro</td>
+
+                                <td data-label="Ubicación">Portoviejo</td>
+
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-alta">Alta</span>
+                                </td>
+
+                                <td data-label="Estado">En atención médica</td>
+                            </tr>
+
+                            <!-- Caso de rescate 2 -->
+                            <tr>
+                                <th scope="row" data-label="Código">R002</th>
+
+                                <td data-label="Animal">Luna</td>
+
+                                <td data-label="Categoría">Gato</td>
+
+                                <td data-label="Ubicación">Manta</td>
+
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-media">Media</span>
+                                </td>
+
+                                <td data-label="Estado">En seguimiento</td>
+                            </tr>
+
+                            <!-- Caso de rescate 3 -->
+                            <tr>
+                                <th scope="row" data-label="Código">R003</th>
+
+                                <td data-label="Animal">Ave silvestre</td>
+
+                                <td data-label="Categoría">Fauna Silvestre</td>
+
+                                <td data-label="Ubicación">Montecristi</td>
+
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-baja">Baja</span>
+                                </td>
+
+                                <td data-label="Estado">Pendiente de atención</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="alerta alerta-advertencia">
+                    <strong>Nota:</strong>
+                    Los registros presentados son ejemplos
                     y no corresponden a una base de datos real.
-                </p>
+                </div>
+
             </article>
         </section>
 
-        <section>
+        <!-- Resumen de los rescates -->
+        <section class="seccion">
             <h2>Resumen de los rescates</h2>
 
-            <article>
-                <h3>Estado de los casos</h3>
+            <div class="rejilla-tarjetas">
 
-                <ul>
-                    <li>Total de rescates registrados: 3</li>
-                    <li>Casos en atención o seguimiento: 2</li>
-                    <li>Casos pendientes de atención: 1</li>
-                </ul>
-            </article>
+                <article class="tarjeta">
+                    <h3>Total de rescates registrados</h3>
+                    <p class="dato-resumen">3</p>
+                    <p>Casos registrados como ejemplo.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Casos en atención o seguimiento</h3>
+                    <p class="dato-resumen">2</p>
+                    <span class="badge badge-media">En seguimiento</span>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Casos pendientes de atención</h3>
+                    <p class="dato-resumen">1</p>
+                    <span class="badge badge-alta">Pendiente</span>
+                </article>
+
+            </div>
         </section>
 
-        <section>
+        <!-- Registro de un nuevo rescate -->
+        <section class="seccion">
             <h2>Registrar un nuevo rescate</h2>
 
-            <article>
+            <article class="tarjeta">
                 <h3>Formulario de reporte</h3>
 
                 <p>
-                    Para reportar otro animal que necesita
-                    atención, acceda al formulario de rescate.
-                </p>
-
-                <p>
-                    <a href="reportar.html">
-                        Ir al formulario de rescate
-                    </a>
+                    Para reportar otro animal que necesita atención,
+                    acceda al formulario de rescate.
                 </p>
 
                 <p>
@@ -121,22 +178,27 @@
                     pero este prototipo todavía no almacena
                     nuevos registros automáticamente.
                 </p>
+
+                <a href="reportar.html" class="btn btn-primario">
+                    Ir al formulario de rescate
+                </a>
             </article>
         </section>
+
     </main>
 
-    <footer>
-        <p>
-            Proyecto académico - Desarrollo de Sistemas Informáticos
-        </p>
-        <p>Universidad Técnica de Manabí - 2026</p>
-
-        <p>
-            Repositorio del proyecto:
-            <a href="https://github.com/hsalazar07/Sistema-Rescate-Adopcion-Animal">
-                Ver repositorio en GitHub
-            </a>
-        </p>
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>Proyecto académico - Desarrollo de Sistemas Informáticos</p>
+            <p>Universidad Técnica de Manabí - 2026</p>
+            <p>
+                Repositorio del proyecto:
+                <a href="https://github.com/hsalazar07/Sistema-Rescate-Adopcion-Animal">
+                    Ver repositorio en GitHub
+                </a>
+            </p>
+        </div>
     </footer>
 
 </body>
